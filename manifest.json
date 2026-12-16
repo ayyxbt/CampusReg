@@ -1,0 +1,11 @@
+{
+  "name": "University Course Registration Portal",
+  "short_name": "CourseReg",
+  "description": "Offline-ready university course registration portal with instant rule validation and draft saving.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#161c2b",
+  "orientation": "portrait-primary"
+}
