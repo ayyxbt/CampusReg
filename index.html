@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Course Registration Portal</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+
+  <!-- Offline / Online Status Banner -->
+  <div id="network-banner" role="status" aria-live="polite">
+    <strong>Connection Status:</strong> <span id="network-status">Online</span>
+  </div>
+
+  <header>
+    <h1>University Course Registration Portal</h1>
+    <p>Select your courses, validate registration rules instantly, and generate your registration slip. Your draft is saved automatically.</p>
+  </header>
+
+  <main>
+
+    <!-- Section 1: Student Details & Registration Form -->
+    <section aria-labelledby="student-details-heading">
+      <h2 id="student-details-heading">1. Student Details</h2>
+      <form id="registration-form" novalidate>
+        <div>
+          <label for="matric-no">Matriculation Number *</label><br />
+          <input
+            type="text"
+            id="matric-no"
+            name="matricNo"
+            placeholder="e.g. BU23SEN1042"
+            pattern="^[A-Za-z0-9\/\-]{6,20}$"
+            required
+          />
+          <span id="error-matric-no" role="alert" aria-live="assertive"></span>
+        </div>
+        <br />
+
+        <div>
+          <label for="full-name">Full Name *</label><br />
+          <input
+            type="text"
+            id="full-name"
+            name="fullName"
+            placeholder="e.g. Ayomide Ogunmokun"
+            minlength="3"
+            required
+          />
+          <span id="error-full-name" role="alert" aria-live="assertive"></span>
+        </div>
+        <br />
+
+        <div>
+          <label for="student-email">University Email *</label><br />
+          <input
+            type="email"
+            id="student-email"
+            name="email"
+            placeholder="e.g. student@university.edu.ng"
+            required
+          />
+          <span id="error-student-email" role="alert" aria-live="assertive"></span>
+        </div>
+        <br />
+
+        <div>
+          <label for="student-level">Level *</label><br />
+          <select id="student-level" name="level" required>
+            <option value="">-- Select Level --</option>
+            <option value="100">100 Level</option>
+            <option value="200">200 Level</option>
+            <option value="300">300 Level</option>
+            <option value="400">400 Level</option>
+          </select>
+          <span id="error-student-level" role="alert" aria-live="assertive"></span>
+        </div>
+        <br />
+
+        <div>
+          <label for="student-programme">Programme *</label><br />
+          <select id="student-programme" name="programme" required>
+            <option value="">-- Select Programme --</option>
+            <option value="Software Engineering">B.Sc. Software Engineering</option>
+            <option value="Computer Science">B.Sc. Computer Science</option>
+            <option value="Cyber Security">B.Sc. Cyber Security</option>
+            <option value="Information Technology">B.Sc. Information Technology</option>
+          </select>
+          <span id="error-student-programme" role="alert" aria-live="assertive"></span>
+        </div>
+      </form>
+    </section>
+
+    <hr />
+
+    <!-- Section 2: Mock Transcript (Passed Courses for Prerequisite Verification) -->
+    <section aria-labelledby="transcript-heading">
+      <h2 id="transcript-heading">2. Academic Transcript (Completed Prerequisites)</h2>
+      <p>Courses already passed by the student (used to verify prerequisite eligibility):</p>
+      <ul id="mock-transcript-list">
+        <!-- Populated from transcript data or defaults -->
+      </ul>
+    </section>
+
+    <hr />
+
+    <!-- Section 3: Live Search & Filters -->
+    <section aria-labelledby="catalogue-heading">
+      <h2 id="catalogue-heading">3. Course Catalogue</h2>
+
+      <fieldset>
+        <legend>Filter Courses</legend>
+
+        <label for="search-input">Search (Code, Title, or Lecturer):</label>
+        <input type="search" id="search-input" placeholder="Type to filter live..." />
+
+        <label for="filter-level">Level:</label>
+        <select id="filter-level">
+          <option value="ALL">All Levels</option>
+          <option value="100">100</option>
+          <option value="200">200</option>
+          <option value="300">300</option>
+          <option value="400">400</option>
+        </select>
+
+        <label for="filter-semester">Semester:</label>
+        <select id="filter-semester">
+          <option value="ALL">All Semesters</option>
+          <option value="First">First Semester</option>
+          <option value="Second">Second Semester</option>
+        </select>
+
+        <button type="button" id="reset-filters-btn">Reset Filters</button>
+      </fieldset>
+
+      <br />
+
+      <!-- Accessible, Sortable Course Table -->
+      <table border="1" id="course-table">
+        <caption>Available University Courses (Click column headers to sort)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Select</th>
+            <th scope="col">
+              <button type="button" data-sort="code" aria-label="Sort by Course Code">Code</button>
+            </th>
+            <th scope="col">
+              <button type="button" data-sort="title" aria-label="Sort by Course Title">Title</button>
+            </th>
+            <th scope="col">
+              <button type="button" data-sort="units" aria-label="Sort by Units">Units</button>
+            </th>
+            <th scope="col">
+              <button type="button" data-sort="level" aria-label="Sort by Level">Level</button>
+            </th>
+            <th scope="col">
+              <button type="button" data-sort="semester" aria-label="Sort by Semester">Semester</button>
+            </th>
+            <th scope="col">Schedule</th>
+            <th scope="col">Prerequisites</th>
+            <th scope="col">
+              <button type="button" data-sort="lecturer" aria-label="Sort by Lecturer">Lecturer</button>
+            </th>
+            <th scope="col">Eligibility Status</th>
+          </tr>
+        </thead>
+        <tbody id="course-table-body">
+          <!-- Rows injected dynamically from courses.json -->
+          <tr>
+            <td colspan="10">Loading course catalogue...</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr />
+
+    <!-- Section 4: Live Registration Summary & Rule Validation -->
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">4. Registration Summary &amp; Rule Checks</h2>
+
+      <p>
+        <strong>Selected Courses:</strong> <span id="selected-count">0</span> |
+        <strong>Total Units:</strong> <span id="total-units">0</span> (Allowed: 15 – 24 units) |
+        <strong>Draft Status:</strong> <span id="draft-save-status">Not saved yet</span>
+      </p>
+
+      <!-- Rule Violation / Validation Messages -->
+      <div id="validation-messages" role="alert" aria-live="polite">
+        <ul id="rule-errors-list"></ul>
+      </div>
+
+      <table border="1" id="selected-courses-table">
+        <caption>Currently Selected Courses</caption>
+        <thead>
+          <tr>
+            <th scope="col">Code</th>
+            <th scope="col">Title</th>
+            <th scope="col">Units</th>
+            <th scope="col">Schedule</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody id="selected-courses-body">
+          <tr>
+            <td colspan="5">No courses selected yet.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <br />
+
+      <div>
+        <button type="submit" form="registration-form" id="submit-registration-btn">
+          Validate &amp; Generate Registration Slip
+        </button>
+        <button type="button" id="clear-draft-btn">Clear Saved Draft</button>
+      </div>
+    </section>
+
+    <hr />
+
+    <!-- Section 5: Printable Registration Slip -->
+    <section id="registration-slip-section" aria-labelledby="slip-heading" hidden>
+      <h2 id="slip-heading">5. Official Course Registration Slip</h2>
+      <div id="slip-content">
+        <p><strong>Matriculation Number:</strong> <span id="slip-matric"></span></p>
+        <p><strong>Full Name:</strong> <span id="slip-name"></span></p>
+        <p><strong>Email:</strong> <span id="slip-email"></span></p>
+        <p><strong>Programme:</strong> <span id="slip-programme"></span></p>
+        <p><strong>Level:</strong> <span id="slip-level"></span></p>
+        <p><strong>Date Generated:</strong> <span id="slip-date"></span></p>
+
+        <table border="1" id="slip-courses-table">
+          <thead>
+            <tr>
+              <th scope="col">S/N</th>
+              <th scope="col">Course Code</th>
+              <th scope="col">Course Title</th>
+              <th scope="col">Units</th>
+              <th scope="col">Schedule</th>
+              <th scope="col">Lecturer</th>
+            </tr>
+          </thead>
+          <tbody id="slip-courses-body"></tbody>
+          <tfoot>
+            <tr>
+              <th colspan="3" scope="row">Total Registered Units</th>
+              <td colspan="3" id="slip-total-units">0</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <br />
+        <button type="button" id="print-slip-btn" onclick="window.print()">Print Registration Slip</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <hr />
+    <p><small>University Academic Registry — Offline-Ready Registration Prototype</small></p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
