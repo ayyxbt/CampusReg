@@ -1,0 +1,22 @@
+[
+  { "code": "CSC101", "title": "Introduction to Computing", "units": 3, "level": 100, "semester": "First", "prerequisites": [], "lecturer": "Dr. A. Bello", "schedule": "Mon 09:00-11:00" },
+  { "code": "CSC102", "title": "Problem Solving & Algorithms", "units": 3, "level": 100, "semester": "Second", "prerequisites": ["CSC101"], "lecturer": "Dr. A. Bello", "schedule": "Tue 10:00-12:00" },
+  { "code": "MTH101", "title": "Elementary Mathematics I", "units": 3, "level": 100, "semester": "First", "prerequisites": [], "lecturer": "Prof. C. Okafor", "schedule": "Wed 08:00-10:00" },
+  { "code": "MTH102", "title": "Elementary Mathematics II", "units": 3, "level": 100, "semester": "Second", "prerequisites": ["MTH101"], "lecturer": "Prof. C. Okafor", "schedule": "Thu 08:00-10:00" },
+  { "code": "PHY101", "title": "General Physics I", "units": 3, "level": 100, "semester": "First", "prerequisites": [], "lecturer": "Dr. K. Musa", "schedule": "Fri 09:00-11:00" },
+  { "code": "GST101", "title": "Use of English I", "units": 2, "level": 100, "semester": "First", "prerequisites": [], "lecturer": "Mrs. F. Ade", "schedule": "Mon 12:00-14:00" },
+  { "code": "GST102", "title": "Nigerian Peoples & Culture", "units": 2, "level": 100, "semester": "Second", "prerequisites": [], "lecturer": "Dr. S. Ibrahim", "schedule": "Tue 14:00-16:00" },
+  { "code": "CSC201", "title": "Computer Programming I (Java)", "units": 3, "level": 200, "semester": "First", "prerequisites": ["CSC101", "CSC102"], "lecturer": "Dr. T. Adeyemi", "schedule": "Mon 09:00-11:00" },
+  { "code": "CSC202", "title": "Data Structures & Algorithms", "units": 3, "level": 200, "semester": "First", "prerequisites": ["CSC102"], "lecturer": "Dr. T. Adeyemi", "schedule": "Tue 09:00-11:00" },
+  { "code": "CSC203", "title": "Discrete Structures", "units": 3, "level": 200, "semester": "First", "prerequisites": ["MTH101"], "lecturer": "Prof. E. Nwosu", "schedule": "Wed 10:00-12:00" },
+  { "code": "CSC204", "title": "Computer Architecture", "units": 3, "level": 200, "semester": "Second", "prerequisites": ["CSC101"], "lecturer": "Dr. R. Danjuma", "schedule": "Thu 10:00-12:00" },
+  { "code": "CSC205", "title": "Database Management Systems", "units": 3, "level": 200, "semester": "First", "prerequisites": ["CSC101"], "lecturer": "Mrs. N. Eze", "schedule": "Mon 09:00-11:00" },
+  { "code": "CSC206", "title": "Web Technologies", "units": 3, "level": 200, "semester": "First", "prerequisites": ["CSC101"], "lecturer": "Mr. O. Bakare", "schedule": "Thu 12:00-14:00" },
+  { "code": "STA201", "title": "Probability & Statistics", "units": 3, "level": 200, "semester": "First", "prerequisites": ["MTH101"], "lecturer": "Dr. H. Yusuf", "schedule": "Fri 10:00-12:00" },
+  { "code": "CSC208", "title": "Operating Systems", "units": 3, "level": 200, "semester": "Second", "prerequisites": ["CSC202"], "lecturer": "Dr. R. Danjuma", "schedule": "Wed 12:00-14:00" },
+  { "code": "CSC301", "title": "Software Engineering", "units": 3, "level": 300, "semester": "First", "prerequisites": ["CSC201", "CSC202"], "lecturer": "Prof. L. Lawal", "schedule": "Mon 14:00-16:00" },
+  { "code": "CSC302", "title": "Computer Networks", "units": 3, "level": 300, "semester": "First", "prerequisites": ["CSC204"], "lecturer": "Dr. I. Uche", "schedule": "Tue 12:00-14:00" },
+  { "code": "CSC303", "title": "Algorithm Design & Analysis", "units": 3, "level": 300, "semester": "First", "prerequisites": ["CSC202", "CSC203"], "lecturer": "Prof. E. Nwosu", "schedule": "Wed 14:00-16:00" },
+  { "code": "CSC304", "title": "Artificial Intelligence", "units": 3, "level": 300, "semester": "Second", "prerequisites": ["CSC202", "STA201"], "lecturer": "Dr. T. Adeyemi", "schedule": "Fri 14:00-16:00" },
+  { "code": "ENT201", "title": "Entrepreneurship Studies", "units": 2, "level": 200, "semester": "First", "prerequisites": [], "lecturer": "Mrs. B. Kola", "schedule": "Fri 12:00-14:00" }
+]
